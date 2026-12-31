@@ -1,0 +1,36 @@
+// Lesson lists copied from the course pages.
+export const lessons: Record<string, [string, string[]][]> = {
+  utt: [
+    ["Recipe Books", ["Download recipe book and bonuses", "DIY Bonus Lecture"]],
+    ["The Gut Mechanic Manual", ["The Gut Mechanic Manual", "No Bloat Food Library", "4 Diet Plans", "Secret Supplements To Fix Your Gut"]],
+    ["Workout Prototype", ["PPL - Muscle blast level 1"]],
+    ["Rehab", ["Pain", "Stretching", "Glute Rehab", "Wrist guide", "Recovery modalities", "Ankle mobility guide", "Knee Rehab Exercises"]],
+    ["Calorie Library", ["Calorie Library"]],
+    ["Ultimate Supplement Guide", ["The ultimate supplement guide", "The health stack guide"]],
+    ["5 Diet Plans", ["5 Diet Plans"]],
+    ["3 Body Recomp Diet Plans", ["3 Body Recomp Diet Plans"]],
+  ],
+  gut: [
+    ["The Gut Mechanic Manual", ["The Gut Mechanic Manual", "No Bloat Food Library", "4 Diet Plans", "Secret Supplements To Fix Your Gut", "BONUS - Calorie Library"]],
+  ],
+  diy: [
+    ["Getting Started", ["Understanding Your WHY!", "Brain Can Make You & Destroy You", "Maintenance Calories & METABOLISM explained in Detail", "Understanding Your Body's Ability to Lose Fat & Gain Muscle", "Tracking NEAT - (Non Exercise Activity Thermogenesis)", "MODULE 1 Quiz"]],
+    ["Nutrition", ["Basics of nutrition- ETF", "Setting Up Nutrition, Calories for Recovery - Factors Affecting Muscle Retention, Gain and Fat Loss", "Calorie Cycling & Different Caloric States", "PROTEIN (Dosage & Safety) - The Muscle Making Macromolecule", "Fats- Functions and Types with Chemical Structures", "Fats effect on resistance training & body composition", "Are you high carb or high fat?", "Carbohydrates & It's Types", "DO THIS - to get the LEANEST and HARDEST Physique!", "Carb dosing, source selection & periodisation", "Miscellaneous Lecture - Oil Selection", "Miscellaneous lecture- micronutrients", "Nutrition module quiz"]],
+    ["Fix your sleep", ["Fix your sleep manual"]],
+    ["Hypertrophy", ["Do This To Grow Your Muscle Mass 3x Faster - Stimulation Method", "Muscle soreness less important than mechanical tension", "How Does a Muscle Contract", "5 Factors Determining Levels of Tension in a Muscle", "Perfect Rep Range for REAL MUSCLE GAINS - Effective & Stimulating Reps (Motor Units)", "Programming Variables for Tension Stimulus", "Hypertrophy module quiz"]],
+    ["Exercise Programming", ["What To Do when this is NEEDED", "Access To Equipment", "Design Your Workout Program", "Implementation Of Information", "Balance Between Frequency", "Packed With Vital Information", "Suitable For All Your Goals", "Recovery And Consistency To New Levels.", "Practical Examples", "Different Types of Sets", "Lecture Discusses The Different Strategies", "Designed Workout Splits And Programs", "Happy Lifting", "Effective training strategies (part-1)", "Effective training strategies (part-2)", "Exercise Programming QUIZ"]],
+    ["Recipe book", ["How to eat like ETF", "The ETF cook book", "62 macro-friendly recipes", "1500Veg Whey (120-140)p OPTIMAL TO DIRTY", "Workout Plan", "Sample Diet Plans"]],
+    ["Fatigue Management", ["Overtraining, DOMS and fatigue management", "Fatigue Management Strategies - 01", "Fatigue Management Strategies - 02", "Signs of High Fatigue & How To Fix It", "Volume block periodisation", "How is De Load Planned?", "How To Reduce Fatigue & Boost Performance", "Troubleshooting Cases | Travel, Prep and Training", "Fatigue management module quiz"]],
+    ["Periodization", ["Periodization & it’s Types - 01", "Periodization & it’s Types - 02", "1-Year Transformation Plan | How To Design Your Own Plan", "Periodization module quiz"]],
+    ["Digestion & Gut Health Mechanism", ["Disorders & Solution", "7-Step Mechanism of Digestion | Explained in 3 minutes", "Food When Enters The Mouth....", "DIGESTION & STRESS - Enterocytes versus Colonocytes", "Miscellaneous Lecture - gut health", "Digestion module quiz"]],
+    ["Supplement", ["The ultimate supplement guide", "The health stack guide", "Introduction to supplements", "L-carnitine and Shilajit", "Ashwagandha and vitamin-c", "Fish oil and CLA"]],
+    ["Research paper understanding", ["Research mindset", "Types of research papers", "How to find research papers", "Observational trials", "Human randomised controlled trials", "Systematic review and meta-analysis", "How to apply in real life"]],
+    ["Branding and Business Secrets (Road to 6 Figures)", ["How to Go from DIY Graduate to ₹1–3 Lakhs/Month Organically (In 1 Year)"]],
+    ["Diet Plan (Navratri)", ["Navratri Diet Plan"]],
+    ["Diet Plans(Non Veg)", ["Bodybuilding Cookbook", "Prep Cook Book", "No Whey Still Gains Cook Book", "Muscle Meal Plan", "Whey Free Meal Plan", "2400 Calories 190G Protein"]],
+    ["Diet Plans (Veg)", ["Pure veg meals 1500kcal", "Pure Veg Diet Plan 1700kcal", "PURE VEGETARIAN 1654kcal", "Pure Veg Prep Cookbook 1976kcal", "Pure vegetarian fat loss meals", "Pure veg full day meal plan 1300kcal", "No Soy High Protein Meals 1600kcal", "Complete Budget Protein Meal Plan"]],
+    ["Resources", ["DIY Calorie Library", "DIY Transformation Guide", "The DiY Program- Summaries", "DIY Exercise library"]],
+    ["Weekly Sunday Webinar", ["How to find maintenance calories", "How to break the weight plateau", "Calories in, calories out", "Fasted cardio enhances weightloss?", "Hydration", "Social media fear mongering", "Pregnancy and exercise"]],
+    ["Updated Recipe books", ["1885Cals 154g Protein Non Veg No Whey", "1865Cals 134g Protein Non Veg Whey", "1753Cals 123g Protein Non Veg Whey", "1689Cals 181g Protein Whey Veg"]],
+  ],
+}

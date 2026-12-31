@@ -5,13 +5,18 @@ export const url = (path = '') => import.meta.env.BASE_URL + path
 export const img = (name: string) => url(`img/${name}.webp`)
 export const PAY = 'https://pages.razorpay.com/pl_MzxWgsV3iSpESB/view'
 
+// Same pages, same order as the menu on ekanshtanejafitness.in.
 const links = [
-  ['His story', '#story'],
-  ['Results', '#results'],
-  ['Programmes', '#programmes'],
-  ['Free videos', '#videos'],
-  ['Macro calculator', 'macro-calculator/'],
+  ['Home', ''],
+  ['Recipe Book Vol 1', 'recipe-book/'],
+  ['Recipe Book Vol 2', 'recipe-book-2-0/'],
+  ['UTT', 'ultimate-transformation-toolkit/'],
+  ['The Digestion Mechanic Manual', 'the-digestion-mechanic-manual/'],
+  ['DIY', 'the-diy-programme/'],
+  ['90 Day Shred', '90-day-shred/'],
+  ['Macro Calculator', 'macro-calculator/'],
 ]
+const here = (path: string) => (location.pathname.replace(/\/?$/, '/') === url(path) ? ('page' as const) : undefined)
 
 export function Btn({ href, children, dark }: { href: string; children: ReactNode; dark?: boolean }) {
   const external = href.startsWith('http')
@@ -48,11 +53,10 @@ export function Nav() {
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
       <nav className="wrap flex h-18 items-center justify-between gap-6" aria-label="Main">
         <a href={url()} className="shrink-0"><img src={img('logo')} alt="Ekansh Taneja Fitness, home" width="470" height="340" className="h-12 w-auto" /></a>
-        <div className="hidden items-center gap-7 text-base lg:flex">
-          {links.map(([t, h]) => <a key={h} href={url(h)} className="py-3 transition-colors hover:text-flame">{t}</a>)}
-          <a href={url('90-day-shred/')} className="rounded-sm bg-flame px-5 py-2.5 font-semibold text-ink transition-colors hover:bg-white">90 Day Shred</a>
+        <div className="hidden items-center gap-5 text-base xl:flex">
+          {links.map(([t, h]) => <a key={h} href={url(h)} aria-current={here(h)} className="border-b-3 border-transparent py-2 transition-colors hover:text-flame aria-[current=page]:border-flame">{t}</a>)}
         </div>
-        <button className="min-h-11 px-2 font-semibold lg:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+        <button className="min-h-11 px-2 font-semibold xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>
       </nav>
@@ -61,11 +65,11 @@ export function Nav() {
           <motion.div
             id="menu"
             initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.2 }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-auto bg-ink lg:hidden"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-auto bg-ink xl:hidden"
           >
-            <div className="wrap flex flex-col py-4 font-display text-4xl font-bold uppercase">
-              {[...links, ['90 Day Shred', '90-day-shred/'], ['Contact', 'contact/']].map(([t, h]) => (
-                <a key={h} href={url(h)} onClick={() => setOpen(false)} className="border-b border-white/15 py-4">{t}</a>
+            <div className="wrap flex flex-col py-4 font-display text-3xl font-bold uppercase">
+              {[...links, ['Contact', 'contact/']].map(([t, h]) => (
+                <a key={h} href={url(h)} aria-current={here(h)} className="border-b border-white/15 py-3 aria-[current=page]:text-flame">{t}</a>
               ))}
             </div>
           </motion.div>
@@ -99,15 +103,33 @@ export function Video({ source, poster, title, ratio = '16 / 9' }: { source: Sou
   )
 }
 
+/** For Vimeo videos that are locked to the official site: shows the picture and links to where it plays. */
+export function WatchLink({ poster, href, title, length, ratio = '16 / 9' }: { poster: string; href: string; title: string; length?: string; ratio?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="group flex h-full flex-col overflow-hidden rounded-sm bg-coal text-white">
+      <span className="block overflow-hidden" style={{ aspectRatio: ratio }}>
+        <img src={img(poster)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      </span>
+      <span className="flex grow items-start gap-3 p-4">
+        <svg viewBox="0 0 24 24" className="mt-0.5 size-6 shrink-0 text-flame" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+        <span className="leading-snug"><span className="block font-semibold group-hover:text-flame">{title}</span><span className="mt-1 block text-base text-ash">{length && `${length}, `}plays on the official site</span></span>
+      </span>
+    </a>
+  )
+}
+
 export function Footer() {
   return (
     <footer className="bg-ink py-16 text-base text-ash">
-      <div className="wrap grid gap-10 md:grid-cols-[1fr_auto]">
+      <div className="wrap grid gap-10 md:grid-cols-[1fr_auto_auto] md:gap-16">
         <div className="max-w-xl">
           <img src={img('logo')} alt="Ekansh Taneja Fitness" width="470" height="340" loading="lazy" className="h-20 w-auto" />
           <p className="mt-6">© ekanshtanejafitness. This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of META, Inc.</p>
           <p className="mt-4">This is a redesign preview. The official site is <a className="text-white underline" href="https://ekanshtanejafitness.in/">ekanshtanejafitness.in</a>.</p>
         </div>
+        <nav aria-label="Programmes" className="flex flex-col text-white">
+          {links.slice(1).map(([t, h]) => <a key={h} href={url(h)} className="py-2.5 hover:text-flame">{t}</a>)}
+        </nav>
         <nav aria-label="Footer" className="flex flex-col text-white">
           {[['Contact us', 'contact/'], ['Terms & conditions', 'terms/'], ['Privacy policy', 'privacy/'], ['Refund policy', 'refund/']].map(([t, h]) => (
             <a key={h} href={url(h)} className="py-2.5 hover:text-flame">{t}</a>

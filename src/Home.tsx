@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Btn, Reveal, Video, img, url } from './ui'
-
-const SHOP = 'https://course.ekanshtanejafitness.in/courses/'
+import { Btn, Reveal, Video, WatchLink, img, url } from './ui'
 
 function Hero() {
   const ref = useRef(null)
@@ -158,14 +156,7 @@ function Remodel() {
         <Reveal><h2 className="max-w-5xl">You don't need just another <s className="decoration-flame decoration-[0.08em]">online coaching plan</s>. You need a lifestyle remodel.</h2></Reveal>
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <Reveal>
-            {/* Vimeo only lets this video play on ekanshtanejafitness.in. Once this domain is allowed there, swap in an embed. */}
-            <a href="https://ekanshtanejafitness.in/" target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-sm bg-ink text-white">
-              <img src={img('v-vimeo')} alt="Ekansh talking to camera beside a client's before and after photos" width="1280" height="720" loading="lazy" className="aspect-video w-full object-cover" />
-              <span className="flex min-h-14 items-center gap-3 px-5 py-3 font-semibold group-hover:text-flame">
-                <svg viewBox="0 0 24 24" className="size-6 shrink-0 text-flame" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-                Watch this video on the official site
-              </span>
-            </a>
+            <WatchLink poster="v-vimeo" href="https://ekanshtanejafitness.in/" title="Watch Ekansh explain the lifestyle remodel" />
           </Reveal>
           <div>
             <h3 className="text-3xl">Well, let me ask you this</h3>
@@ -197,17 +188,17 @@ function Programmes() {
         <Reveal><h2><span className="slashes" aria-hidden="true" />Our offerings</h2></Reveal>
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
           <Reveal>
-            <a href={SHOP + 'ultimate-transformation-toolkit'} target="_blank" rel="noreferrer" className="group block">
+            <a href={url('ultimate-transformation-toolkit/')} className="group block">
               <img src={img('p-utt')} alt="Ultimate Transformation Toolkit poster listing recipe book, calorie library, diet plans, gut manual, rehab and workout guides" width="800" height="1131" loading="lazy" className="w-full rounded-sm transition-transform duration-300 group-hover:-translate-y-1.5" />
               <h3 className="mt-6 text-4xl">Ultimate Transformation Toolkit</h3>
               <p className="mt-2">Recipes, diet plans, gut health, pain-free workouts and rehab in one bundle.</p>
-              <p className="mt-3 font-semibold"><span className="mr-4 font-display text-3xl font-bold">₹899</span><span className="underline decoration-flame decoration-2 underline-offset-6">Get the toolkit</span></p>
+              <p className="mt-3 font-semibold"><span className="mr-4 font-display text-3xl font-bold">₹899</span><span className="underline decoration-flame decoration-2 underline-offset-6">See the toolkit</span></p>
             </a>
           </Reveal>
           <div className="grid content-start gap-x-6 gap-y-10 sm:grid-cols-2">
             {products.map((p, i) => (
               <Reveal key={p.h} delay={(i % 2) * 0.08}>
-                <a href={SHOP + p.h} target="_blank" rel="noreferrer" className="group block">
+                <a href={url(p.h + '/')} className="group block">
                   <img src={img(p.i)} alt={`${p.t} cover`} loading="lazy" className={`aspect-[4/5] w-full rounded-sm bg-ink transition-transform duration-300 group-hover:-translate-y-1.5 ${p.i === 'p-diy' ? 'object-contain' : 'object-cover object-top'}`} />
                   <h3 className="mt-4 text-2xl">{p.t}</h3>
                   <p className="mt-1.5 text-base leading-snug">{p.d}</p>

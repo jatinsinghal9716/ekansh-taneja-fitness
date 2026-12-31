@@ -8,6 +8,7 @@ import './index.css'
 import { Footer, Nav } from './ui'
 import { Home } from './Home'
 import { Shred } from './Shred'
+import { Digestion, Diy, RecipeBook1, RecipeBook2, Toolkit } from './Programmes'
 import { Calculator } from './Calculator'
 import { Contact, Legal } from './Legal'
 
@@ -20,6 +21,11 @@ function Page() {
   }, [])
   switch (slug) {
     case '': return <Home />
+    case 'recipe-book': return <RecipeBook1 />
+    case 'recipe-book-2-0': return <RecipeBook2 />
+    case 'ultimate-transformation-toolkit': return <Toolkit />
+    case 'the-digestion-mechanic-manual': return <Digestion />
+    case 'the-diy-programme': return <Diy />
     case '90-day-shred': return <Shred />
     case 'macro-calculator': return <Calculator />
     case 'contact': return <Contact />
