@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-ink: #0b0b0c;
+  --color-coal: #1a1a1c;
+  --color-ash: #b4b4b8;
+  --color-steel: #55555b;
+  --color-mist: #eeeeef;
+  --color-flame: #ff5c1a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-ink font-sans text-lg leading-relaxed text-white antialiased; }
+  h1, h2, h3 { @apply font-display font-bold uppercase leading-[0.92] text-balance; }
+  h1 { font-size: clamp(3.4rem, 8.2vw, 8rem); }
+  h2 { font-size: clamp(2.6rem, 5.6vw, 5.25rem); }
+  p { @apply text-pretty; }
+  a, button, input, select { @apply outline-offset-4 focus-visible:outline-3 focus-visible:outline-flame; }
+  button, label, select { @apply cursor-pointer; }
+}
+
+@utility wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+
+/* The double slash from the original "Our offerings" artwork. */
+.slashes { display: inline-block; width: 0.62em; height: 0.72em; margin-right: 0.18em; background: linear-gradient(105deg, transparent 12%, var(--color-flame) 12% 38%, transparent 38% 58%, var(--color-flame) 58% 84%, transparent 84%); }
+
+.strip { animation: strip 60s linear infinite; }
+.strip:hover, .strip:focus-within { animation-play-state: paused; }
+@keyframes strip { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .strip { animation: none; }
+}
